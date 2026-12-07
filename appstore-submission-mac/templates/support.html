@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- 模板（示例来自磁盘清理 App）。把 {{...}} 换成真实内容；每一条都要对照代码核实，
+     删除 App 没有的功能（照片、购买、文件访问等），补上 App 有的数据处理（联网、统计、登录等）。 -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{APP_NAME}} 支持 · Support</title>
+<meta name="description" content="{{APP_NAME}} 帮助与支持：常见问题、购买与订阅、联系我们。{{APP_NAME}} Support: FAQ, purchases and subscriptions, contact.">
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --bg: #fbfbfd; --card: #ffffff; --line: #e5e5ea; --accent: #5b5bd6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #111113; --card: #1c1c1e; --line: #2c2c2e; --accent: #8e8cff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  header { margin-bottom: 28px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 30px 0 10px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0; }
+  .lang { display: flex; gap: 8px; margin: 18px 0 0; }
+  .lang a { font-size: 14px; color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+  section.block { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 8px 28px 24px; margin-top: 24px; }
+  .contact { border-left: 3px solid var(--accent); padding: 6px 0 6px 14px; margin: 18px 0 6px; }
+  .contact a { font-weight: 600; }
+  details { border-top: 1px solid var(--line); padding: 12px 0; }
+  details:first-of-type { border-top: 0; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "＋"; color: var(--accent); display: inline-block; width: 1.4em; }
+  details[open] summary::before { content: "－"; }
+  details > div { padding-left: 1.4em; }
+  ul { padding-left: 22px; margin: 6px 0; }
+  p { margin: 6px 0; }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>{{APP_NAME}} 支持<br>Support</h1>
+    <p class="meta">适用于 macOS 14 及以上 · For macOS 14 and later</p>
+    <nav class="lang"><a href="#zh">中文</a><a href="#en">English</a></nav>
+  </header>
+
+  <!-- 中文 -->
+  <section class="block" id="zh" lang="zh-Hans">
+    <h2>联系我们</h2>
+    <p class="contact">遇到问题或有建议，请发邮件至 <a href="mailto:{{EMAIL}}?subject={{APP_NAME}}%20%E5%8F%8D%E9%A6%88">{{EMAIL}}</a>。<br>
+    为了更快解决问题，请附上 macOS 版本、{{APP_NAME}} 版本（菜单“{{APP_NAME}} &gt; 关于 {{APP_NAME}}”）以及问题截图。我们通常会在 2 个工作日内回复。</p>
+
+    <h2>功能与价格</h2>
+    <p>所有模块都可以免费扫描。下列功能的清理是免费的：垃圾文件（含已删除应用的残留）、安装包、大文件、卸载应用、磁盘地图。</p>
+    <p>重复文件、相似照片、系统数据（Xcode 与开发者缓存等）的清理需要完整版：</p>
+    <table>
+      <tr><th>方案</th><th>价格（中国大陆）</th></tr>
+      <tr><td>月订阅</td><td>¥12 / 月</td></tr>
+      <tr><td>年订阅</td><td>¥98 / 年</td></tr>
+      <tr><td>永久版</td><td>¥198，一次付费</td></tr>
+      <tr><td>24 小时通行证</td><td>¥6，不自动续费</td></tr>
+    </table>
+    <p class="meta">其他国家或地区的价格以 App Store 显示为准。</p>
+
+    <h2>常见问题</h2>
+    <details>
+      <summary>第一次扫描时为什么要选择文件夹？</summary>
+      <div><p>{{APP_NAME}} 运行在 Apple 的沙盒中，只能访问你明确授权的位置。第一次扫描时会弹出窗口并定位到你的“个人”文件夹，点击“允许”即可。卸载应用时还会请求访问“应用程序”文件夹。授权只需一次，之后会自动记住。</p></div>
+    </details>
+    <details>
+      <summary>删除的文件去哪了？能恢复吗？</summary>
+      <div>
+        <ul>
+          <li>缓存和日志会被直接删除，它们会由应用自动重新生成。</li>
+          <li>其他文件（安装包、大文件、重复文件、应用及其数据）会移到废纸篓，可以从废纸篓恢复。清倒废纸篓后才真正释放空间。</li>
+          <li>照片图库中的照片会移到“照片”App 的“最近删除”，可在那里恢复。</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>为什么微信等 App Store 应用需要我在访达中删除？</summary>
+      <div><p>从 App Store 或安装器安装的应用归系统所有，沙盒应用无权移动它们。{{APP_NAME}} 会先删除这些应用的支持文件、缓存和日志，最后提示你在访达中把应用本身拖到废纸篓（可能需要输入密码）。</p></div>
+    </details>
+    <details>
+      <summary>提示“请先退出这些应用”怎么办？</summary>
+      <div><p>正在运行的应用的文件不能安全删除，而 {{APP_NAME}} 无权替你退出其他应用。请点击“切换到…”，在该应用中按 ⌘Q（或从菜单栏图标中选择退出），弹窗会自动显示“已退出”，然后点击“继续清理”。也可以选择“跳过这些，清理其余”。正在运行的应用的缓存会被自动跳过。</p></div>
+    </details>
+    <details>
+      <summary>只删除某个应用的数据会怎样？</summary>
+      <div><p>如果只勾选了应用的容器、支持文件或偏好设置而保留应用本身，这个应用的数据会被清空，下次打开时会像刚安装一样。例如删除 Docker 的容器会移除所有镜像和容器。清理前 {{APP_NAME}} 会提醒你。</p></div>
+    </details>
+    <details>
+      <summary>扫描结果为空或少于预期？</summary>
+      <div><p>请确认已授权访问“个人”文件夹：打开“系统设置 &gt; 隐私与安全性 &gt; 文件与文件夹”，检查 {{APP_NAME}} 的权限。只存在于 iCloud、尚未下载到本机的文件不会被扫描。</p></div>
+    </details>
+    <details>
+      <summary>相似照片看不到照片图库？</summary>
+      <div><p>请在“系统设置 &gt; 隐私与安全性 &gt; 照片”中允许 {{APP_NAME}} 访问照片。比对完全在本机进行，照片不会上传。</p></div>
+    </details>
+
+    <h2>购买与订阅</h2>
+    <details>
+      <summary>换了 Mac 或重装后如何恢复购买？</summary>
+      <div><p>使用购买时的 Apple ID 登录 App Store，打开 {{APP_NAME}} 的升级页面，点击“恢复购买”。</p></div>
+    </details>
+    <details>
+      <summary>如何取消订阅？</summary>
+      <div><p>打开 App Store，点击左下角你的名字，选择“账户设置 &gt; 订阅 &gt; 管理”，找到 {{APP_NAME}} 后取消。请在当前周期结束前至少 24 小时取消，以免自动续订。取消后在已付费的周期内仍可使用完整版。</p></div>
+    </details>
+    <details>
+      <summary>24 小时通行证如何计时？</summary>
+      <div><p>从购买成功的时间开始计算 24 小时，到期后不会自动续费，需要时可以再次购买。</p></div>
+    </details>
+    <details>
+      <summary>如何申请退款？</summary>
+      <div><p>所有付款由 Apple 处理，开发者无法直接退款。请前往 <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a> 向 Apple 申请。</p></div>
+    </details>
+
+    <h2>隐私</h2>
+    <p>{{APP_NAME}} 不收集、不上传任何个人数据。详见 <a href="{{PRIVACY_URL}}">隐私政策</a>。订阅条款适用 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Apple 标准许可协议</a>。</p>
+  </section>
+
+  <!-- English -->
+  <section class="block" id="en" lang="en">
+    <h2>Contact us</h2>
+    <p class="contact">For questions or feedback, email <a href="mailto:{{EMAIL}}?subject={{APP_NAME}}%20Feedback">{{EMAIL}}</a>.<br>
+    To help us respond faster, please include your macOS version, your {{APP_NAME}} version ({{APP_NAME}} &gt; About {{APP_NAME}}) and a screenshot. We usually reply within 2 business days.</p>
+
+    <h2>Features and pricing</h2>
+    <p>Every module can be scanned for free. Cleaning is free for Junk Files (including leftovers of removed apps), Installers, Large Files, Uninstall Apps and Disk Map.</p>
+    <p>Cleaning Duplicates, Similar Photos and System Data (Xcode and developer caches) requires the full version, available as a monthly or yearly subscription, a one-time lifetime purchase, or a 24-hour pass that does not renew. Prices for your country or region are shown in the App Store.</p>
+
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Why do I have to choose a folder before the first scan?</summary>
+      <div><p>{{APP_NAME}} runs in Apple’s App Sandbox and can only access places you allow. Before the first scan a window opens at your Home folder; click Allow. Uninstalling apps also asks for the Applications folder. You only do this once.</p></div>
+    </details>
+    <details>
+      <summary>Where do removed files go? Can I get them back?</summary>
+      <div>
+        <ul>
+          <li>Caches and logs are deleted right away. Apps rebuild them automatically.</li>
+          <li>Everything else (installers, large files, duplicates, apps and their data) is moved to the Trash, where you can restore it. The space is freed when you empty the Trash.</li>
+          <li>Photos from your Photos library go to Recently Deleted in the Photos app, where you can restore them.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>Why do I have to remove some apps, such as WeChat, in Finder?</summary>
+      <div><p>Apps installed by the App Store or an installer belong to the system, and a sandboxed app may not move them. {{APP_NAME}} removes their support files, caches and logs, then asks you to drag the app itself to the Trash in Finder (you may be asked for your password).</p></div>
+    </details>
+    <details>
+      <summary>{{APP_NAME}} says “Quit these apps first”. What should I do?</summary>
+      <div><p>Files of a running app cannot be removed safely, and {{APP_NAME}} is not allowed to quit other apps. Click “Switch to …”, press ⌘Q in that app (or quit it from its menu bar icon), and the dialog shows it as quit. Then click Continue, or choose “Skip these and clean the rest”. Caches of running apps are skipped automatically.</p></div>
+    </details>
+    <details>
+      <summary>What happens if I remove only an app’s data?</summary>
+      <div><p>If you select an app’s containers, support files or preferences but keep the app, its data is erased and the app starts over as if freshly installed. For example, removing Docker’s container removes all images and containers. {{APP_NAME}} warns you before cleaning.</p></div>
+    </details>
+    <details>
+      <summary>The scan finds nothing or less than expected.</summary>
+      <div><p>Make sure {{APP_NAME}} has access to your Home folder: check System Settings &gt; Privacy &amp; Security &gt; Files and Folders. Files stored only in iCloud and not downloaded to this Mac are not scanned.</p></div>
+    </details>
+    <details>
+      <summary>Similar Photos does not show my Photos library.</summary>
+      <div><p>Allow {{APP_NAME}} in System Settings &gt; Privacy &amp; Security &gt; Photos. Photos are compared on your Mac and never uploaded.</p></div>
+    </details>
+
+    <h2>Purchases and subscriptions</h2>
+    <details>
+      <summary>How do I restore my purchase on a new Mac or after reinstalling?</summary>
+      <div><p>Sign in to the App Store with the Apple ID you bought with, open {{APP_NAME}}’s upgrade screen and click Restore Purchases.</p></div>
+    </details>
+    <details>
+      <summary>How do I cancel my subscription?</summary>
+      <div><p>Open the App Store, click your name at the bottom left, choose Account Settings &gt; Subscriptions &gt; Manage, and cancel {{APP_NAME}}. Cancel at least 24 hours before the current period ends to avoid renewal. You keep the full version until the paid period ends.</p></div>
+    </details>
+    <details>
+      <summary>How long does the 24-hour pass last?</summary>
+      <div><p>24 hours from the moment of purchase. It does not renew; buy it again whenever you need it.</p></div>
+    </details>
+    <details>
+      <summary>How do I request a refund?</summary>
+      <div><p>All payments are handled by Apple, so developers cannot issue refunds. Please request one from Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</p></div>
+    </details>
+
+    <h2>Privacy</h2>
+    <p>{{APP_NAME}} does not collect or upload any personal data. See the <a href="{{PRIVACY_URL}}">Privacy Policy</a>. Subscriptions are covered by Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Standard License Agreement</a>.</p>
+  </section>
+
+  <footer>© {{YEAR}} {{APP_NAME}} · <a href="{{PRIVACY_URL}}">隐私政策 / Privacy Policy</a></footer>
+</main>
+</body>
+</html>
